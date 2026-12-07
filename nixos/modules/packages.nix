@@ -5,6 +5,9 @@
 }:
 
 {
+  # claude-code from sadjow/claude-code-nix (tracks upstream releases faster than nixpkgs)
+  nixpkgs.overlays = [ inputs.claude-code.overlays.default ];
+
   # List packages installed in system profile. To search, run:
   environment.systemPackages = with pkgs; [
     # DE
@@ -65,6 +68,8 @@
     libGL # openGL
     inputs.niri-scratchpad.packages.${pkgs.stdenv.hostPlatform.system}.default # scratchpad
     ddcutil
+    glib
+    sshfs
 
     # shell utils
     zoxide # better cd
@@ -95,7 +100,9 @@
     elinks # weird web browser
     vscode # what do you think
     code-cursor-fhs
+    claude-code # from claude-code-nix overlay
     superfile # file manager
+    brave
     slack
 
     # etc
@@ -109,7 +116,6 @@
     yt-dlp
     obs-studio
     p7zip
-    arduino-ide
 
     usbutils
     dmidecode
@@ -121,7 +127,6 @@
     orca-slicer
     nix-search-tv
 
-    awscli
     docker-compose
     podman-compose
   ];

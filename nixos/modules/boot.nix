@@ -9,7 +9,10 @@
     # prevent overloading /boot
     loader.grub.configurationLimit = 3;
 
-    kernelModules = [ "i2c-dev" ];
+    kernelModules = [
+      "i2c-dev"
+      "pkcs8_key_parser"
+    ];
 
     # iw reg setting
     extraModprobeConfig = ''

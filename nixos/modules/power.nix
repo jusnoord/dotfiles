@@ -11,6 +11,9 @@
   };
 
   systemd.sleep.settings.Sleep.HibernateDelaySec = "30m";
+  # power fully off after writing the image; platform (ACPI S4) mode leaves
+  # USB4/dock wake sources armed and the dock wakes the machine immediately
+  systemd.sleep.settings.Sleep.HibernateMode = "shutdown";
 
   # shrink the hibernation image as far as possible; the default (~40% of RAM)
   # leaves no headroom for amdgpu evicting VRAM/GTT into RAM, causing ENOMEM

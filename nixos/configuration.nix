@@ -25,6 +25,7 @@
     ./modules/power.nix
     ./modules/desktop.nix
     ./modules/noctalia.nix
+    ./modules/luciole.nix
     ./modules/programs.nix
     ./modules/services.nix
     ./modules/packages.nix
